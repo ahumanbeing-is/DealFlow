@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DealFlow — Two-Way B2B Matchmaking Platform</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="outer-stage">
+    <div class="app-shell">
+      <!-- Left Sidebar Navigation (Purple-Black Floating Theme) -->
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9.5" stroke="#8B5CF6" stroke-width="4.5"/>
+              <path d="M16.5 7.5A6.5 6.5 0 0 1 16.5 16.5" stroke="#22D38A" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">DealFlow</div>
+            <div class="brand-sub">B2B Match Engine</div>
+          </div>
+        </div>
+
+        <div class="company-switcher-box floating-surface">
+          <label for="activeCompanySelect" class="switcher-label" data-i18n="active_business">Active Business</label>
+          <select id="activeCompanySelect" class="switcher-select"></select>
+          <div id="activeCompanyMeta" class="switcher-meta"></div>
+        </div>
+
+        <nav class="nav-menu" aria-label="Primary navigation">
+          <button class="nav-item active" data-view="overview">
+            <span class="nav-icon">⊞</span>
+            <span data-i18n="nav_overview">Overview</span>
+          </button>
+          <button class="nav-item" data-view="matches">
+            <span class="nav-icon">◎</span>
+            <span data-i18n="nav_matches">Find Matches</span>
+            <span class="nav-badge" id="navMatchBadge">0</span>
+          </button>
+          <button class="nav-item" data-view="deals">
+            <span class="nav-icon">▤</span>
+            <span data-i18n="nav_deals">Deals</span>
+            <span class="nav-badge" id="navDealBadge">0</span>
+          </button>
+
+          <div class="nav-section-label" data-i18n="nav_workspace">WORKSPACE & INBOX</div>
+
+          <button class="nav-item" data-view="company">
+            <span class="nav-icon">◯</span>
+            <span data-i18n="nav_company">My Company</span>
+          </button>
+          <button class="nav-item" data-view="requests">
+            <span class="nav-icon">✉</span>
+            <span data-i18n="nav_requests">Connection Requests</span>
+            <span class="nav-badge" id="navReqBadge">0</span>
+          </button>
+          <button class="nav-item" data-view="settings">
+            <span class="nav-icon">⚙</span>
+            <span data-i18n="nav_settings">Settings</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="btn btn-indigo btn-full pop-btn" id="openChatbotSidebarBtn">
+            ✦ <span data-i18n="ai_chatbot">AI Match Chatbot</span>
+          </button>
+          <button class="btn btn-secondary btn-full pop-btn" id="toggleDemoGuideBtn">
+            Sharma Foods Demo (7 Steps)
+          </button>
+          <button class="btn btn-ghost btn-full pop-btn" id="resetDemoBtn" data-i18n="reset_demo">
+            Reset Demo Data
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <div class="main-area">
+        <!-- Top Header -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="mobile-menu-btn pop-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+            <div>
+              <h1 class="page-title" id="pageTitle">Overview</h1>
+              <p class="page-subtitle" id="pageSubtitle">Balanced Mode · Verified Two-Way B2B Matching</p>
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <div class="topbar-search">
+              <input id="globalQuickSearch" type="text" placeholder="search needs, suppliers, cities..." />
+              <span class="search-ico" aria-hidden="true">⌕</span>
+            </div>
+
+            <!-- Language Switcher (Easy to understand in any language) -->
+            <select id="languageSelect" class="lang-select pop-btn" title="Choose Language" aria-label="Language">
+              <option value="en">🌐 English</option>
+              <option value="hi">🌐 हिन्दी (Hindi)</option>
+              <option value="mr">🌐 मराठी (Marathi)</option>
+              <option value="gu">🌐 ગુજરાતી (Gujarati)</option>
+              <option value="ta">🌐 தமிழ் (Tamil)</option>
+              <option value="es">🌐 Español</option>
+              <option value="fr">🌐 Français</option>
+            </select>
+
+            <!-- UI Pop Sound Toggle -->
+            <button class="sound-pill pop-btn active" id="soundToggleBtn" title="Toggle UI Pop Sounds">
+              <span id="soundIcon">🔊</span>
+              <span id="soundLabel">Pop Sound</span>
+            </button>
+
+            <button class="icon-circle-btn pop-btn" id="topbarBellBtn" title="Connection Requests">
+              🔔
+              <span class="bell-dot hidden" id="bellDot"></span>
+            </button>
+
+            <button class="chatbot-trigger-pill pop-btn float-gentle" id="toggleChatbotBtn" title="Open AI Suggestion Chatbot">
+              <span class="bot-pulse"></span>
+              <span data-i18n="ai_advisor">AI Advisor</span>
+            </button>
+
+            <div class="avatar-circle pop-btn" id="topbarAvatar" title="My Company Profile">SF</div>
+          </div>
+        </header>
+
+        <!-- Interactive 7-Step Sharma Foods Demo Guide -->
+        <section class="demo-banner floating-card" id="demoBanner">
+          <div class="demo-banner-head">
+            <div>
+              <span class="badge badge-indigo">Guided Demo</span>
+              <strong>Sharma Foods (Bhopal) — End-to-End Two-Way Match Journey</strong>
+            </div>
+            <button class="btn btn-ghost btn-sm pop-btn" id="closeDemoBannerBtn">Hide</button>
+          </div>
+          <div class="demo-steps" id="demoStepsBar"></div>
+        </section>
+
+        <main class="content-views">
+          <!-- VIEW: OVERVIEW (Organized into Separated Information Blocks) -->
+          <section class="view active" id="view-overview">
+
+            <!-- INFORMATION BLOCK 1: Mode, Timeframe & One-Click Merge Controls -->
+            <div class="info-block" id="blockControls">
+              <div class="block-header">
+                <div class="block-title-wrap">
+                  <span class="block-num">01</span>
+                  <div>
+                    <h2 class="block-title" data-i18n="block_controls_title">Workspace Modes, Timeframe & Data Controls</h2>
+                    <p class="muted" data-i18n="block_controls_sub">Switch buying/selling modes, inspect past week/month/year records, or merge similar data in one click.</p>
+                  </div>
+                </div>
+                <button class="btn btn-mint btn-sm pop-btn" id="oneClickMergeOverviewBtn">
+                  ⚡ <span data-i18n="merge_similar_btn">Merge Similar Data (1-Click)</span>
+                </button>
+              </div>
+
+              <div class="controls-strip">
+                <div class="control-group">
+                  <span class="control-lbl" data-i18n="mode_label">Operating Mode</span>
+                  <div class="mode-pills" id="modePills" role="group" aria-label="Operating Mode">
+                    <button class="mode-pill pop-btn active" data-mode="all" data-i18n="mode_all">Balanced</button>
+                    <button class="mode-pill pop-btn" data-mode="buyer" data-i18n="mode_buyer">Buyer</button>
+                    <button class="mode-pill pop-btn" data-mode="seller" data-i18n="mode_seller">Seller</button>
+                    <button class="mode-pill pop-btn" data-mode="collaborator" data-i18n="mode_collab">Collaborator</button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <span class="control-lbl" data-i18n="timeframe_label">Record Period</span>
+                  <div class="timeframe-pills" id="timeframePills" role="group" aria-label="Timeframe">
+                    <button class="tf-pill pop-btn" data-timeframe="week" data-i18n="tf_week">Past Week</button>
+                    <button class="tf-pill pop-btn active" data-timeframe="month" data-i18n="tf_month">Past Month</button>
+                    <button class="tf-pill pop-btn" data-timeframe="year" data-i18n="tf_year">Past Year</button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <span class="control-lbl">AI Assistant</span>
+                  <button class="btn btn-sm btn-indigo pop-btn" id="askBotModeBtn">
+                    ✦ <span data-i18n="ask_advisor">Ask AI Advisor</span> (<span id="askBotModeLabel">Balanced</span>)
+                  </button>
+                </div>
+              </div>
+
+              <div class="mode-banner" id="modeBanner" style="margin-top:10px;">
+                <div>
+                  <span class="badge badge-mint" id="activeModeBadge">Balanced Mode</span>
+                  <span id="activeModeDesc" class="muted" style="margin-left:8px;">Showing suppliers for your needs, buyers for your spare capacity, and two-way fits.</span>
+                </div>
+                <span class="badge badge-indigo" id="activePeriodBadge">Past 30 Days</span>
+              </div>
+            </div>
+
+            <!-- INFORMATION BLOCK 2: Business Profile & Live Match Bento -->
+            <div class="info-block" id="blockSnapshot">
+              <div class="block-header">
+                <div class="block-title-wrap">
+                  <span class="block-num">02</span>
+                  <div>
+                    <h2 class="block-title" data-i18n="block_snapshot_title">Business Profile & Live Match Snapshot</h2>
+                    <p class="muted" data-i18n="block_snapshot_sub">Your verified business card, match fit vs trust score comparison, and strict hard-rule compliance.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bento-grid">
+                <div class="card floating-card bento-profile-card" id="bentoProfileCard"></div>
+
+                <div class="bento-right-stack">
+                  <div class="bento-top-row">
+                    <div class="card floating-card bento-chart-card">
+                      <div class="card-head compact">
+                        <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+                          <h3 data-i18n="chart_match_score">Match Score Report</h3>
+                          <div class="legend-inline">
+                            <span><i class="dot-indigo"></i>Match Fit</span>
+                            <span><i class="dot-magenta"></i>Trust Score</span>
+                          </div>
+                        </div>
+                        <span class="pill-select-tag" id="salesChartModeTag">Top 5 Ranked</span>
+                      </div>
+                      <div id="overviewDualBarChart" class="svg-chart-wrap"></div>
+                    </div>
+
+                    <div class="card floating-card bento-gauge-card">
+                      <div class="card-head compact">
+                        <h3 data-i18n="chart_compliance">Compliance & Trust</h3>
+                        <button class="dots-btn pop-btn" id="overviewInspectTrustBtn" title="Edit Profile">•••</button>
+                      </div>
+                      <div id="overviewGaugeChart" class="gauge-wrap"></div>
+                    </div>
+                  </div>
+
+                  <div class="bento-mid-kpis" id="overviewMidKpis"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- INFORMATION BLOCK 3: Added Profit, Downflow & Past Week/Month/Year Records -->
+            <div class="info-block" id="blockProfitDownflow">
+              <div class="block-header">
+                <div class="block-title-wrap">
+                  <span class="block-num">03</span>
+                  <div>
+                    <h2 class="block-title" data-i18n="block_profit_title">Added Profit, Downflow & Past Period Records</h2>
+                    <p class="muted" data-i18n="block_profit_sub">Track revenue & procurement savings added (green) vs freight/idle capacity downflow (rose) over Past Week, Month, or Year.</p>
+                  </div>
+                </div>
+                <span class="badge badge-indigo" id="profitPeriodLabel">Past 30 Days</span>
+              </div>
+
+              <!-- 3 Profit & Downflow Summary Cards -->
+              <div class="kpi-grid compact" id="profitKpiGrid"></div>
+
+              <!-- 2 Distinct Graphs: Diverging Profit/Downflow Chart + Line/Area Net Margin & Stacked Capability Chart -->
+              <div class="two-col-cards" style="margin-top:14px;">
+                <div class="card floating-card">
+                  <div class="card-head compact">
+                    <div>
+                      <h3 data-i18n="chart_profit_downflow">Added Profit vs Downflow Graph</h3>
+                      <p class="muted">Upward green = added profit · Downward rose = downflow · Purple line = net gain</p>
+                    </div>
+                    <div class="legend-inline">
+                      <span><i class="dot-mint"></i>Profit</span>
+                      <span><i class="dot-rose"></i>Downflow</span>
+                    </div>
+                  </div>
+                  <div id="profitDownflowSvg" class="svg-chart-wrap"></div>
+                </div>
+
+                <div class="card floating-card">
+                  <div class="card-head compact">
+                    <div>
+                      <h3 data-i18n="chart_net_trend">Net Profit Curve & Network Capability Mix</h3>
+                      <p class="muted">Area trend of net gain + stacked capability breakdown across 10 categories</p>
+                    </div>
+                    <span class="pill-select-tag" id="overviewDatasetBadge">113 Companies</span>
+                  </div>
+                  <div id="netTrendSvg" class="svg-chart-wrap" style="margin-bottom:10px;"></div>
+                  <div id="overviewStackedChart" class="svg-chart-wrap"></div>
+                </div>
+              </div>
+
+              <!-- Past Week / Month / Year Record Table -->
+              <div class="card floating-card" style="margin-top:14px;">
+                <div class="card-head compact">
+                  <div>
+                    <h3 data-i18n="table_period_records">Past Period Performance Record</h3>
+                    <p class="muted">Period-by-period ledger for the selected timeframe (Past Week / Past Month / Past Year).</p>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table compact">
+                    <thead>
+                      <tr>
+                        <th>Period</th>
+                        <th>Added Profit (₹)</th>
+                        <th>Downflow / Leakage (₹)</th>
+                        <th>Net Gain (₹)</th>
+                        <th>Active Deals</th>
+                        <th>Efficiency</th>
+                      </tr>
+                    </thead>
+                    <tbody id="periodRecordsBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- INFORMATION BLOCK 4: Plain-Language Intake ("Describe what you need") -->
+            <div class="info-block" id="blockIntake">
+              <div class="block-header">
+                <div class="block-title-wrap">
+                  <span class="block-num">04</span>
+                  <div>
+                    <h2 class="block-title" data-i18n="block_intake_title">Plain-Language Need & Capacity Intake</h2>
+                    <p class="muted" data-i18n="block_intake_sub">Describe what you need in everyday words — review and edit extracted requirements before searching.</p>
+                  </div>
+                </div>
+                <div class="preset-pills">
+                  <button class="chip-btn pop-btn" data-preset="sharma">Load Sharma Foods Story</button>
+                  <button class="chip-btn pop-btn" data-preset="fleet">Fleet GPS Example</button>
+                  <button class="chip-btn pop-btn" data-preset="solar">Solar Plant Example</button>
+                </div>
+              </div>
+
+              <div class="card floating-card hero-intake-card">
+                <div class="intake-box">
+                  <textarea id="overviewPlainInput" rows="2" placeholder="Example: We need 20,000 food-safe printed pouches every month, delivered in Madhya Pradesh. Budget ₹2.5 to ₹4 per pouch. We also have 8 tonnes per month spare capacity for contract manufacturing of namkeen and snacks."></textarea>
+                  <div class="intake-actions">
+                    <button class="btn btn-mint pop-btn" id="overviewParseBtn" data-i18n="btn_extract">Extract Details & Review</button>
+                    <button class="btn btn-indigo pop-btn" id="overviewQuickSearchBtn" data-i18n="btn_parse_search">Parse & Find Matches Now →</button>
+                  </div>
+                </div>
+                <div class="parsed-review hidden" id="overviewParsedReview"></div>
+              </div>
+            </div>
+
+            <!-- INFORMATION BLOCK 5: Recommended Matches & One-Click Merged Clusters -->
+            <div class="info-block" id="blockMatches">
+              <div class="block-header">
+                <div class="block-title-wrap">
+                  <span class="block-num">05</span>
+                  <div>
+                    <h2 class="block-title"><span data-i18n="block_matches_title">Recommended Matches for</span> <span id="recCompanyName">Sharma Foods</span></h2>
+                    <p class="muted">Ranked by capability fit, pricing overlap, proximity, trust score, and two-way synergy.</p>
+                  </div>
+                </div>
+                <div class="section-actions">
+                  <button class="btn btn-secondary btn-sm pop-btn" data-nav-filter="suppliers">Suppliers</button>
+                  <button class="btn btn-indigo btn-sm pop-btn" data-nav-filter="buyers">Contract Mfg Buyers</button>
+                  <button class="btn btn-ghost btn-sm pop-btn" id="overviewSeeAllMatchesBtn">Open Full Matcher →</button>
+                </div>
+              </div>
+
+              <!-- Merged Clusters Panel (revealed on 1-click Merge Similar Data) -->
+              <div id="overviewMergedPanel" class="hidden" style="margin-bottom:14px;"></div>
+
+              <div class="match-grid" id="overviewRecommendedGrid"></div>
+            </div>
+          </section>
+
+          <!-- VIEW: FIND MATCHES -->
+          <section class="view" id="view-matches">
+            <div class="card floating-card">
+              <div class="card-head compact">
+                <div>
+                  <h3>Structured Requirement & Capability Search</h3>
+                  <p class="muted">Review or edit any extracted detail before running strict requirement matching.</p>
+                </div>
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                  <button class="btn btn-mint btn-sm pop-btn" id="oneClickMergeMatchesBtn">⚡ Merge Similar Data (1-Click)</button>
+                  <div class="search-speed-pill" id="matchSpeedPill">Engine ready</div>
+                </div>
+              </div>
+
+              <div class="structured-form-grid">
+                <div class="field"><label for="searchNeedTitle">What do you need?</label><input id="searchNeedTitle" type="text" placeholder="e.g. Food-grade printed pouches" /></div>
+                <div class="field">
+                  <label for="searchNeedCategory">Capability Category</label>
+                  <select id="searchNeedCategory">
+                    <option value="">Use company profile needs</option>
+                    <option value="printed_food_pouches">Food-grade printed pouches</option>
+                    <option value="contract_manufacturing_snacks">Contract manufacturing of snacks</option>
+                    <option value="bopp_pet_films">BOPP & PET packaging films</option>
+                    <option value="corrugated_boxes">Corrugated shipping cartons</option>
+                    <option value="fleet_tracking_saas">Fleet tracking & route SaaS</option>
+                    <option value="ambient_freight_logistics">Part-truckload ambient freight</option>
+                    <option value="cold_chain_logistics">Cold-chain logistics & storage</option>
+                    <option value="industrial_solar_epc">Industrial rooftop solar EPC</option>
+                    <option value="fmcg_retail_distribution">FMCG retail distribution</option>
+                    <option value="packaged_snack_supply">Packaged snack brands</option>
+                    <option value="food_ingredients_spices">Bulk food ingredients & spices</option>
+                    <option value="printing_inks">Food-safe printing inks</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="searchQtyValue">Required Quantity</label>
+                  <div class="inline-inputs">
+                    <input id="searchQtyValue" type="number" min="0" placeholder="20000" />
+                    <select id="searchQtyUnit">
+                      <option value="units">units</option><option value="kg">kg</option><option value="tonnes">tonnes</option>
+                      <option value="boxes">boxes</option><option value="vehicles">vehicles</option><option value="kW">kW</option><option value="SKUs">SKUs</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field"><label for="searchDeliveryRegion">Delivery Region (Hard Rule)</label><select id="searchDeliveryRegion"><option value="">Any region</option></select></div>
+                <div class="field"><label for="searchReqCerts">Required Certifications (Hard Rule)</label><input id="searchReqCerts" type="text" placeholder="e.g. FSSAI, ISO 9001" /></div>
+                <div class="field">
+                  <label for="searchBudgetMax">Budget Range (INR / unit)</label>
+                  <div class="inline-inputs">
+                    <input id="searchBudgetMin" type="number" step="0.1" placeholder="Min ₹" />
+                    <input id="searchBudgetMax" type="number" step="0.1" placeholder="Max ₹" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="filter-bar">
+                <div class="field compact">
+                  <label for="filterDirection">Match Type / Mode</label>
+                  <select id="filterDirection">
+                    <option value="all">All Matches (Balanced)</option>
+                    <option value="suppliers">Suppliers fulfilling your need (Buyer)</option>
+                    <option value="buyers">Companies needing your capacity (Seller)</option>
+                    <option value="two_way">Two-Way Mutual Fits (Collaborator)</option>
+                  </select>
+                </div>
+                <div class="field compact"><label for="filterLocation">Location / State</label><select id="filterLocation"><option value="all">All States</option></select></div>
+                <div class="field compact"><label for="filterIndustry">Industry</label><select id="filterIndustry"><option value="all">All Industries</option></select></div>
+                <div class="field compact"><label for="filterSize">Company Size</label><select id="filterSize"><option value="all">All Sizes</option></select></div>
+                <div class="field compact"><label for="filterCert">Certification</label><select id="filterCert"><option value="all">Any Certification</option></select></div>
+                <div class="filter-actions">
+                  <button class="btn btn-indigo pop-btn" id="runMatchSearchBtn">Run Match Search</button>
+                  <button class="btn btn-ghost pop-btn" id="resetFiltersBtn">Clear</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="tabs-bar">
+              <button class="tab-btn pop-btn active" id="tabQualifiedBtn">
+                Qualified Matches <span class="tab-count green" id="qualifiedCountBadge">0</span>
+              </button>
+              <button class="tab-btn pop-btn" id="tabMergedClustersBtn">
+                Merged Clusters <span class="tab-count purple" id="mergedCountBadge">0</span>
+              </button>
+              <button class="tab-btn pop-btn" id="tabExcludedBtn">
+                Excluded — Failed Hard Requirements <span class="tab-count red" id="excludedCountBadge">0</span>
+              </button>
+            </div>
+
+            <div id="qualifiedMatchesPane">
+              <div class="match-list" id="findMatchesList"></div>
+            </div>
+
+            <div id="mergedClustersPane" class="hidden">
+              <div class="card floating-card" id="findMatchesMergedBox"></div>
+            </div>
+
+            <div id="excludedMatchesPane" class="hidden">
+              <div class="card floating-card">
+                <div class="card-head compact">
+                  <div>
+                    <h3>Strictly Excluded Candidates (Hard Requirements Gate)</h3>
+                    <p class="muted">Companies below share the capability category but failed delivery region, required certification, or minimum order quantity — excluded completely before scoring.</p>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead><tr><th>Company</th><th>Location</th><th>Certifications</th><th>Capability Checked</th><th>Failed Hard Requirement(s)</th></tr></thead>
+                    <tbody id="excludedTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW: MY COMPANY -->
+          <section class="view" id="view-company">
+            <div class="company-layout">
+              <div class="card floating-card">
+                <div class="card-head compact">
+                  <div><h3>Company Profile & Roles</h3><p class="muted">One business can act as Buyer, Seller, and Collaborator simultaneously.</p></div>
+                  <button class="btn btn-indigo pop-btn" id="saveCompanyProfileBtn">Save Profile Changes</button>
+                </div>
+                <div class="structured-form-grid two-col">
+                  <div class="field"><label for="compName">Company Name</label><input id="compName" type="text" /></div>
+                  <div class="field"><label for="compIndustry">Industry</label><input id="compIndustry" type="text" /></div>
+                  <div class="field"><label for="compCity">City</label><input id="compCity" type="text" /></div>
+                  <div class="field"><label for="compState">State</label><input id="compState" type="text" /></div>
+                  <div class="field"><label for="compEmployees">Employees</label><input id="compEmployees" type="number" min="1" /></div>
+                  <div class="field"><label for="compYears">Years Active</label><input id="compYears" type="number" min="0" /></div>
+                  <div class="field full-span">
+                    <label>Active Roles</label>
+                    <div class="checkbox-row" id="compRolesGroup">
+                      <label class="check-pill"><input type="checkbox" value="Buyer" /> Buyer</label>
+                      <label class="check-pill"><input type="checkbox" value="Seller" /> Seller</label>
+                      <label class="check-pill"><input type="checkbox" value="Collaborator" /> Collaborator</label>
+                    </div>
+                  </div>
+                  <div class="field full-span"><label for="compCerts">Certifications (comma separated)</label><input id="compCerts" type="text" /></div>
+                  <div class="field full-span"><label for="compSummary">Business Summary</label><textarea id="compSummary" rows="2"></textarea></div>
+                </div>
+              </div>
+
+              <div class="card floating-card">
+                <div class="card-head compact">
+                  <div><h3>Verifiable Trust Score</h3><p class="muted" id="myCompanyTrustDesc"></p></div>
+                  <div class="score-ring-lg" id="myCompanyTrustRing">--</div>
+                </div>
+                <div id="myCompanyTrustSignals" class="trust-bars-wrap"></div>
+              </div>
+            </div>
+
+            <div class="two-col-cards">
+              <div class="card floating-card">
+                <div class="card-head compact"><div><h3>What We Need</h3><p class="muted">Procurement & partner requirements.</p></div></div>
+                <div id="myCompanyNeedsList" class="stack-list"></div>
+              </div>
+              <div class="card floating-card">
+                <div class="card-head compact"><div><h3>What We Offer</h3><p class="muted">Spare line capacity & capabilities.</p></div></div>
+                <div id="myCompanyOffersList" class="stack-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW: CONNECTION REQUESTS -->
+          <section class="view" id="view-requests">
+            <div class="card floating-card info-strip">
+              <div>
+                <strong>Two-Sided Demo Tip:</strong> After sending a request from Sharma Foods, click <em>"Preview Recipient Inbox"</em> (or switch active business to <strong>Narmada Flexipack</strong> or <strong>Malwa Crunch</strong>) to see why DealFlow matched them and accept it into <strong>Deals</strong>.
+              </div>
+              <div class="quick-switch-btns">
+                <button class="btn btn-secondary btn-sm pop-btn" data-switch-company="c001">Sharma Foods</button>
+                <button class="btn btn-indigo btn-sm pop-btn" data-switch-company="c002">Narmada Flexipack</button>
+                <button class="btn btn-indigo btn-sm pop-btn" data-switch-company="c004">Malwa Crunch</button>
+              </div>
+            </div>
+
+            <div class="tabs-bar">
+              <button class="tab-btn pop-btn active" id="tabSentReqBtn">Sent Requests <span class="tab-count purple" id="sentReqCount">0</span></button>
+              <button class="tab-btn pop-btn" id="tabRecvReqBtn">Incoming Requests (Recipient View) <span class="tab-count green" id="recvReqCount">0</span></button>
+            </div>
+
+            <div id="sentRequestsPane" class="stack-list"></div>
+            <div id="recvRequestsPane" class="stack-list hidden"></div>
+          </section>
+
+          <!-- VIEW: DEALS -->
+          <section class="view" id="view-deals">
+            <div class="kpi-grid compact" id="dealsKpis"></div>
+            <div class="card floating-card">
+              <div class="card-head compact"><div><h3>Active Deal Rooms & Ongoing Supply Relationships</h3><p class="muted">Track sample batches, quotes, monthly reorders, and partner reviews.</p></div></div>
+              <div class="table-wrap">
+                <table class="clean-table data-table">
+                  <thead><tr><th>Counterparty</th><th>Opportunity</th><th>Stage</th><th>Monthly Value</th><th>Next Milestone & Reorder Cycle</th><th>Actions</th></tr></thead>
+                  <tbody id="dealsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW: SETTINGS -->
+          <section class="view" id="view-settings">
+            <div class="card floating-card">
+              <div class="card-head compact">
+                <div>
+                  <span class="badge badge-mint">Live Accuracy Audit</span>
+                  <h3>Platform Success Measures & Live Benchmarks</h3>
+                  <p class="muted">Executed live against 113 fictional Indian B2B profiles: 20 search queries & 20 plain-language intake requests.</p>
+                </div>
+                <button class="btn btn-indigo pop-btn" id="runBenchmarksBtn">Re-Run Live 20×2 Benchmark</button>
+              </div>
+              <div class="kpi-grid" id="benchmarkKpis"></div>
+              <div class="two-col-cards">
+                <div>
+                  <h4 class="subhead">20 Search Query Accuracy & Hard-Rule Checks</h4>
+                  <div class="table-wrap scroll-sm"><table class="data-table compact"><thead><tr><th>Query</th><th>Top Match</th><th>Score</th><th>Latency</th><th>Fit</th></tr></thead><tbody id="benchSearchBody"></tbody></table></div>
+                </div>
+                <div>
+                  <h4 class="subhead">20 Plain-Language Intake Extraction Checks</h4>
+                  <div class="table-wrap scroll-sm"><table class="data-table compact"><thead><tr><th>Case</th><th>Extracted Category</th><th>Region</th><th>Fields</th></tr></thead><tbody id="benchIntakeBody"></tbody></table></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card floating-card" id="businessModelCard">
+              <div class="card-head compact"><div><span class="badge badge-indigo">Business Plan</span><h3>DealFlow Business Model & Go-To-Market Strategy</h3><p class="muted">Monetization, buyer/seller pricing, first-500 acquisition playbook, and retention.</p></div></div>
+              <div id="businessModelContent"></div>
+            </div>
+
+            <div class="card floating-card">
+              <div class="card-head compact">
+                <div><h3>Verified Fictional Network Directory (113 Companies)</h3><p class="muted">Sample B2B ecosystem across 12 categories (no real personal contact details).</p></div>
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                  <button class="btn btn-mint btn-sm pop-btn" id="mergeDirectoryBtn">⚡ Merge Similar Directory Rows</button>
+                  <input id="directorySearchInput" type="text" class="search-inline" placeholder="Filter directory..." />
+                </div>
+              </div>
+              <div id="directoryMergedBox" class="hidden" style="margin-bottom:12px;"></div>
+              <div class="table-wrap scroll-md">
+                <table class="data-table compact">
+                  <thead><tr><th>Company</th><th>Industry</th><th>Location</th><th>Size</th><th>Certifications</th><th>Trust</th></tr></thead>
+                  <tbody id="directoryTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <!-- Floating / Docked Right-Hand AI Suggestion Chatbot Drawer -->
+      <aside class="chatbot-drawer" id="chatbotDrawer" aria-label="DealFlow AI Suggestion Chatbot">
+        <div class="chatbot-head">
+          <div>
+            <div class="chatbot-title-row">
+              <span class="bot-pulse"></span>
+              <strong data-i18n="ai_advisor">DealFlow AI Advisor</strong>
+              <span class="badge badge-indigo" id="chatModeBadge">Balanced</span>
+            </div>
+            <div class="muted" style="font-size:11px;">Mode-aware suggestions & plain-language assistant</div>
+          </div>
+          <button class="modal-close pop-btn" id="closeChatbotBtn" aria-label="Close chatbot">✕</button>
+        </div>
+
+        <div class="chatbot-proactive" id="chatProactiveTip"></div>
+        <div class="chatbot-messages" id="chatMessages"></div>
+        <div class="chatbot-suggestions" id="chatSuggestionChips"></div>
+
+        <form class="chatbot-form chatbot-input-bar" id="chatForm">
+          <input id="chatInput" type="text" placeholder="Ask why #1 won, who needs capacity, or type a need..." autocomplete="off" />
+          <button class="btn btn-indigo btn-sm pop-btn" type="submit">Send</button>
+        </form>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Match Detail Modal -->
+  <div class="modal-backdrop hidden" id="matchDetailModal" role="dialog" aria-modal="true">
+    <div class="modal-card modal-lg floating-card">
+      <div class="modal-head">
+        <div>
+          <span class="badge badge-mint" id="mdDirectionBadge">Match</span>
+          <h2 id="mdCompanyName">Company Name</h2>
+          <p class="muted" id="mdCompanySub">City, State</p>
+        </div>
+        <button class="modal-close pop-btn" id="closeMatchModalBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="mdBody"></div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost pop-btn" id="mdCloseFootBtn">Close</button>
+        <button class="btn btn-indigo pop-btn" id="mdConnectBtn">Draft Connection Request →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Editable Connection Request Modal -->
+  <div class="modal-backdrop hidden" id="connectModal" role="dialog" aria-modal="true">
+    <div class="modal-card floating-card">
+      <div class="modal-head">
+        <div>
+          <span class="badge badge-indigo">Connection Request</span>
+          <h2 id="cmTitle">Introduce Your Business</h2>
+          <p class="muted" id="cmSub">Review and edit the introduction before sending.</p>
+        </div>
+        <button class="modal-close pop-btn" id="closeConnectModalBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="rationale-preview" id="cmRationalePreview"></div>
+        <div class="field">
+          <label for="cmMessageInput">Editable Introduction Message</label>
+          <textarea id="cmMessageInput" rows="7"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost pop-btn" id="cmCancelBtn">Cancel</button>
+        <button class="btn btn-indigo pop-btn" id="cmSendBtn">Send Connection Request</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
